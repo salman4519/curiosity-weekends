@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curiosity Weekends - Where Ideas Come to Life</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Bangers', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.6s ease-in-out',
+                        'slideUp': 'slideUp 0.6s ease-out',
+                        'gradient': 'gradient 15s ease infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #000000, #1a1a1a, #2d2d2d, #1a1a1a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+            z-index: 2;
+        }
+        
+        .hero-bg > *:not(.hero-video) {
+            position: relative;
+            z-index: 3;
+        }
+        
+        .status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #10b981;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-body">
+    
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 bg-black text-white z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-heading tracking-wide">
+                <a href="#home" class="hover:text-gray-300 transition-colors">CW</a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="pages/members.html" class="nav-link">Members</a>
+                <a href="pages/projects.html" class="nav-link">Projects</a>
+                <a href="pages/achievement.html" class="nav-link">Achievements</a>
+                <a href="pages/live activity.html" class="nav-link">Live</a>
+                <a href="#history" class="nav-link">History</a>
+                <a href="#sub-projects" class="nav-link">Sub Projects</a>
+                <a href="#join-community" class="nav-link">Join</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="#home" class="nav-link py-2">Home</a>
+                <a href="pages/members.html" class="nav-link py-2">Members</a>
+                <a href="pages/projects.html" class="nav-link py-2">Projects</a>
+                <a href="pages/achievement.html" class="nav-link py-2">Achievements</a>
+                <a href="pages/live activity.html" class="nav-link py-2">Live</a>
+                <a href="#history" class="nav-link py-2">History</a>
+                <a href="#sub-projects" class="nav-link py-2">Sub Projects</a>
+                <a href="#join-community" class="nav-link py-2">Join</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white min-h-screen flex items-center justify-center pt-20">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="assets/herovideo.mp4" type="video/mp4">
+        </video>
+        <div class="container mx-auto px-4 text-center animate-fadeIn">
+            <h1 class="text-6xl md:text-8xl font-heading mb-6 animate-slideUp">
+                Welcome to Curiosity Weekends
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-300 animate-slideUp" style="animation-delay: 0.2s;">
+                Where Ideas Come to Life
+            </p>
+            <button onclick="window.location.href='pages/projects.html'" 
+                    class="bg-white text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-200 transform hover:scale-105 transition-all duration-300 shadow-lg animate-slideUp" 
+                    style="animation-delay: 0.4s;">
+                Explore Projects <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Cards Section -->
+    <section id="cards" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Discover Curiosity Weekends
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Members Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideUp">
+                    <div class="text-4xl mb-4 text-black">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-3">Members</h3>
+                    <p class="text-gray-600 mb-4">Meet the innovative minds of our space.</p>
+                    <a href="pages/members.html" class="text-black font-semibold hover:text-gray-600 transition-colors inline-flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Projects Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideUp" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4 text-black">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-3">Projects</h3>
+                    <p class="text-gray-600 mb-4">Discover what our creators are building.</p>
+                    <a href="pages/projects.html" class="text-black font-semibold hover:text-gray-600 transition-colors inline-flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Achievements Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4 text-black">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-3">Achievements</h3>
+                    <p class="text-gray-600 mb-4">Celebrate our milestones and successes.</p>
+                    <a href="pages/achievement.html" class="text-black font-semibold hover:text-gray-600 transition-colors inline-flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Live Activity Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover animate-slideUp" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4 text-black">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-3">Live Activity</h3>
+                    <p class="text-gray-600 mb-4">See what's happening right now.</p>
+                    <a href="pages/live activity.html" class="text-black font-semibold hover:text-gray-600 transition-colors inline-flex items-center">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Members Section -->
+    <section id="live" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Live Members
+            </h2>
+            <p class="text-center text-gray-600 mb-8">Currently checked-in members</p>
+            
+            <!-- Add more member cards here -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            HS
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Hafiz Salman</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+                
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn" style="animation-delay: 0.1s;">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            HSB
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Harsharah Shetty B</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+                
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn" style="animation-delay: 0.2s;">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            SK
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Sreenandh Karichery</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+                
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn" style="animation-delay: 0.3s;">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            SU
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Sudharshan</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+                
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn" style="animation-delay: 0.4s;">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-400 to-blue-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            AF
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Afkar</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+                
+                <div class="flex flex-col items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors animate-fadeIn" style="animation-delay: 0.5s;">
+                    <div class="relative mb-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                            SI
+                        </div>
+                        <span class="status-dot"></span>
+                    </div>
+                    <span class="font-semibold text-sm">Sinan</span>
+                    <span class="text-xs text-gray-500">Active Now</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section id="members" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Our Members
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Meet the innovative minds that make Curiosity Weekends a hub of creativity and innovation.
+            </p>
+            
+            <!-- Add more member profiles here -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Member profiles can be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Featured Projects
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Discover what our creators are building and get inspired to start your own project.
+            </p>
+            
+            <!-- Add more project cards here -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project cards can be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Achievements
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Celebrate our milestones and the successes of our community.
+            </p>
+            
+            <!-- Add more achievement cards here -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievement cards can be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Check-in History
+            </h2>
+            <p class="text-center text-gray-600 mb-8">Monthly check-in statistics</p>
+            
+            <!-- History Calendar/Table -->
+            <div class="bg-gray-50 rounded-lg p-6 shadow-lg max-w-4xl mx-auto">
+                <div class="grid grid-cols-7 gap-2 mb-4">
+                    <div class="text-center font-semibold text-sm text-gray-600">Sun</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Mon</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Tue</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Wed</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Thu</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Fri</div>
+                    <div class="text-center font-semibold text-sm text-gray-600">Sat</div>
+                </div>
+                <!-- Calendar grid for past month -->
+                <div class="grid grid-cols-7 gap-2" id="calendar-grid">
+                    <!-- Calendar days will be generated here -->
+                </div>
+                
+                <!-- Legend -->
+                <div class="mt-6 flex justify-center items-center space-x-4 text-sm">
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-gray-300 rounded mr-2"></div>
+                        <span class="text-gray-600">0-5 check-ins</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-gray-500 rounded mr-2"></div>
+                        <span class="text-gray-600">6-10 check-ins</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-gray-700 rounded mr-2"></div>
+                        <span class="text-gray-600">11-15 check-ins</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-black rounded mr-2"></div>
+                        <span class="text-gray-600">16+ check-ins</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sub Projects Redirect Section -->
+    <section id="sub-projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Sub Projects
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Explore our specialized tools and management systems.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Inventory Management Card -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp">
+                    <div class="text-5xl mb-4 text-black">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">Inventory Management</h3>
+                    <p class="text-gray-600 mb-6">Track and manage resources efficiently.</p>
+                    <a href="#" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors inline-block">
+                        Visit Site <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Checklist System Card -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp" style="animation-delay: 0.1s;">
+                    <div class="text-5xl mb-4 text-black">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">Checklist System</h3>
+                    <p class="text-gray-600 mb-6">Organize tasks and track progress.</p>
+                    <a href="#" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors inline-block">
+                        Visit Site <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Resource Tracker Card -->
+                <div class="bg-white rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="text-5xl mb-4 text-black">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">Resource Tracker</h3>
+                    <p class="text-gray-600 mb-6">Monitor and analyze resource usage.</p>
+                    <a href="#" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors inline-block">
+                        Visit Site <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community Section -->
+    <section id="join-community" class="py-20 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-6 animate-fadeIn">
+                Join Our Community
+            </h2>
+            <p class="text-center text-gray-300 mb-12 max-w-2xl mx-auto text-lg">
+                Connect with fellow makers, share ideas, and collaborate on exciting projects.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- WhatsApp Community Card -->
+                <div class="bg-gray-900 rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp border-2 border-gray-800 hover:border-green-500 transition-colors">
+                    <div class="text-6xl mb-6 text-green-500">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">WhatsApp</h3>
+                    <p class="text-gray-400 mb-6">Join our WhatsApp community for real-time discussions and updates.</p>
+                    <a href="#" target="_blank" class="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors inline-flex items-center">
+                        Join WhatsApp <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Discord Community Card -->
+                <div class="bg-gray-900 rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp border-2 border-gray-800 hover:border-indigo-500 transition-colors" style="animation-delay: 0.1s;">
+                    <div class="text-6xl mb-6 text-indigo-400">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">Discord</h3>
+                    <p class="text-gray-400 mb-6">Connect with members on Discord for collaboration and chat.</p>
+                    <a href="#" target="_blank" class="bg-indigo-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-600 transition-colors inline-flex items-center">
+                        Join Discord <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- GitHub Organization Card -->
+                <div class="bg-gray-900 rounded-lg shadow-lg p-8 card-hover text-center animate-slideUp border-2 border-gray-800 hover:border-white transition-colors" style="animation-delay: 0.2s;">
+                    <div class="text-6xl mb-6 text-white">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading mb-4">GitHub</h3>
+                    <p class="text-gray-400 mb-6">Contribute to our open-source projects and explore code.</p>
+                    <a href="#" target="_blank" class="bg-white text-black px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors inline-flex items-center">
+                        View Organization <i class="fas fa-external-link-alt ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-heading mb-2">Curiosity Weekends</h3>
+                    <p class="text-gray-400">© 2025 Curiosity Weekends. Built for Innovation.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Generate calendar for past month
+        function generateCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startDay = firstDay.getDay();
+            
+            // Generate random check-in data (for demo purposes)
+            const checkIns = {};
+            for (let i = 1; i <= daysInMonth; i++) {
+                checkIns[i] = Math.floor(Math.random() * 20);
+            }
+            
+            // Add empty cells for days before month starts
+            for (let i = 0; i < startDay; i++) {
+                const cell = document.createElement('div');
+                grid.appendChild(cell);
+            }
+            
+            // Add cells for each day of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cell = document.createElement('div');
+                const count = checkIns[day];
+                let bgColor = 'bg-gray-300';
+                
+                if (count >= 16) bgColor = 'bg-black';
+                else if (count >= 11) bgColor = 'bg-gray-700';
+                else if (count >= 6) bgColor = 'bg-gray-500';
+                
+                cell.className = `${bgColor} rounded p-2 text-center text-white text-xs hover:opacity-80 transition-opacity`;
+                cell.textContent = day;
+                cell.title = `${count} check-ins on ${day}`;
+                grid.appendChild(cell);
+            }
+        }
+
+        // Initialize calendar on page load
+        generateCalendar();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

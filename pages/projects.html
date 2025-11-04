@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Curiosity Weekends</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Bangers', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.6s ease-in-out',
+                        'slideUp': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.active::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-badge.completed {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .status-badge.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-body">
+    
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 bg-black text-white z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-heading tracking-wide">
+                <a href="../index.html" class="hover:text-gray-300 transition-colors">CW</a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="../index.html#home" class="nav-link">Home</a>
+                <a href="members.html" class="nav-link">Members</a>
+                <a href="projects.html" class="nav-link text-white font-semibold">Projects</a>
+                <a href="achievement.html" class="nav-link">Achievements</a>
+                <a href="live activity.html" class="nav-link">Live</a>
+                <a href="../index.html#history" class="nav-link">History</a>
+                <a href="../index.html#sub-projects" class="nav-link">Sub Projects</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="../index.html#home" class="nav-link py-2">Home</a>
+                <a href="members.html" class="nav-link py-2">Members</a>
+                <a href="projects.html" class="nav-link py-2 font-semibold">Projects</a>
+                <a href="achievement.html" class="nav-link py-2">Achievements</a>
+                <a href="live activity.html" class="nav-link py-2">Live</a>
+                <a href="../index.html#history" class="nav-link py-2">History</a>
+                <a href="../index.html#sub-projects" class="nav-link py-2">Sub Projects</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-black via-gray-900 to-black text-white pt-32 pb-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-heading mb-6 animate-fadeIn">
+                Our Projects
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto animate-slideUp">
+                Discover what our creators are building and get inspired to start your own project.
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <!-- Search and Filter Section -->
+            <div class="mb-12 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" id="search-input" placeholder="Search projects..." 
+                           class="w-full px-4 py-3 pl-12 rounded-lg border-2 border-gray-300 focus:border-black focus:outline-none transition-colors">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="filter-btn px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors" data-filter="all">
+                        All Projects
+                    </button>
+                    <button class="filter-btn px-4 py-2 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-colors" data-filter="active">
+                        Active
+                    </button>
+                    <button class="filter-btn px-4 py-2 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-colors" data-filter="completed">
+                        Completed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="mb-8 flex flex-wrap gap-2 justify-center">
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="all">
+                    All Categories
+                </button>
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="IoT">
+                    IoT
+                </button>
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="Robotics">
+                    Robotics
+                </button>
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="AI/ML">
+                    AI/ML
+                </button>
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="Web/Mobile">
+                    Web/Mobile
+                </button>
+                <button class="category-filter-btn px-4 py-2 bg-white text-black rounded-lg border-2 border-gray-300 hover:border-black hover:bg-gray-50 transition-colors" data-category="Design">
+                    Design
+                </button>
+            </div>
+
+            <!-- Projects will be dynamically loaded from projectsData.js -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Projects are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-heading mb-2">Curiosity Weekends</h3>
+                    <p class="text-gray-400">© 2025 Curiosity Weekends. Built for Innovation.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../data/projectsData.js"></script>
+    
+    <!-- Projects Rendering Script -->
+    <script>
+        // Render projects
+        function renderProjects(projects) {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            if (projects.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-12 text-gray-500"><p>No projects found matching your criteria.</p></div>';
+                return;
+            }
+
+            projects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-lg shadow-lg overflow-hidden project-card animate-slideUp`;
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                const categoryColors = {
+                    'IoT': 'bg-blue-100 text-blue-800',
+                    'Robotics': 'bg-purple-100 text-purple-800',
+                    'AI/ML': 'bg-indigo-100 text-indigo-800',
+                    'Web/Mobile': 'bg-green-100 text-green-800',
+                    'Design': 'bg-pink-100 text-pink-800'
+                };
+
+                const categoryColor = categoryColors[project.category] || 'bg-gray-100 text-gray-800';
+
+                card.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                        <i class="fas fa-project-diagram text-6xl text-white opacity-50"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="category-badge ${categoryColor}">
+                                ${project.category}
+                            </span>
+                            <span class="status-badge ${project.status}">
+                                ${project.status === 'active' ? 'Active' : 'Completed'}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-heading mb-2">${project.title}</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">${project.description}</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm text-gray-600">Progress</span>
+                                <span class="text-sm font-semibold">${project.progress}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: ${project.progress}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-600 mb-2"><strong>Team:</strong> ${project.members.join(', ')}</p>
+                            <div class="flex flex-wrap gap-2">
+                                ${project.technologies.map(tech => 
+                                    `<span class="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">${tech}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <a href="${project.github}" class="flex-1 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors text-center text-sm font-semibold">
+                                <i class="fab fa-github mr-2"></i>GitHub
+                            </a>
+                            <a href="${project.demo}" class="flex-1 bg-gray-200 text-black px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors text-center text-sm font-semibold">
+                                <i class="fas fa-external-link-alt mr-2"></i>Demo
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter projects
+        let currentFilter = 'all';
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        function filterProjects() {
+            let filtered = projectsData.projects.filter(project => {
+                // Status filter
+                if (currentFilter !== 'all' && project.status !== currentFilter) {
+                    return false;
+                }
+
+                // Category filter
+                if (currentCategory !== 'all' && project.category !== currentCategory) {
+                    return false;
+                }
+
+                // Search filter
+                if (searchQuery) {
+                    const query = searchQuery.toLowerCase();
+                    const matchesTitle = project.title.toLowerCase().includes(query);
+                    const matchesDescription = project.description.toLowerCase().includes(query);
+                    const matchesTech = project.technologies.some(tech => tech.toLowerCase().includes(query));
+                    const matchesMembers = project.members.some(member => member.toLowerCase().includes(query));
+                    
+                    if (!matchesTitle && !matchesDescription && !matchesTech && !matchesMembers) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            renderProjects(filtered);
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-black', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-black');
+                });
+                this.classList.remove('bg-gray-200', 'text-black');
+                this.classList.add('bg-black', 'text-white');
+                
+                currentFilter = this.dataset.filter;
+                filterProjects();
+            });
+        });
+
+        document.querySelectorAll('.category-filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-filter-btn').forEach(b => {
+                    b.classList.remove('border-black', 'bg-black', 'text-white');
+                    b.classList.add('border-gray-300', 'bg-white', 'text-black');
+                });
+                this.classList.remove('border-gray-300', 'bg-white', 'text-black');
+                this.classList.add('border-black', 'bg-black', 'text-white');
+                
+                currentCategory = this.dataset.category;
+                filterProjects();
+            });
+        });
+
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            searchQuery = e.target.value;
+            filterProjects();
+        });
+
+        // Initial render
+        renderProjects(projectsData.projects);
+    </script>
+    
+    <!-- Minimal JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+

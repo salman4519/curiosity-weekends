@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - Curiosity Weekends</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Bangers', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.6s ease-in-out',
+                        'slideUp': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .achievement-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-body">
+    
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 bg-black text-white z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-heading tracking-wide">
+                <a href="../index.html" class="hover:text-gray-300 transition-colors">CW</a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="../index.html#home" class="nav-link">Home</a>
+                <a href="members.html" class="nav-link">Members</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="achievement.html" class="nav-link text-white font-semibold">Achievements</a>
+                <a href="live activity.html" class="nav-link">Live</a>
+                <a href="../index.html#history" class="nav-link">History</a>
+                <a href="../index.html#sub-projects" class="nav-link">Sub Projects</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="../index.html#home" class="nav-link py-2">Home</a>
+                <a href="members.html" class="nav-link py-2">Members</a>
+                <a href="projects.html" class="nav-link py-2">Projects</a>
+                <a href="achievement.html" class="nav-link py-2 font-semibold">Achievements</a>
+                <a href="live activity.html" class="nav-link py-2">Live</a>
+                <a href="../index.html#history" class="nav-link py-2">History</a>
+                <a href="../index.html#sub-projects" class="nav-link py-2">Sub Projects</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-black via-gray-900 to-black text-white pt-32 pb-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-heading mb-6 animate-fadeIn">
+                Achievements
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto animate-slideUp">
+                Celebrate our milestones and the successes of our community.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div id="stats-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Stats are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Achievements -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Recent Achievements
+            </h2>
+            
+            <!-- Achievements will be dynamically loaded from achievementsData.js -->
+            <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievements are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Timeline -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Timeline of Milestones
+            </h2>
+            
+            <!-- Milestones will be dynamically loaded from achievementsData.js -->
+            <div id="timeline-container" class="max-w-3xl mx-auto">
+                <!-- Timeline items are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-heading mb-2">Curiosity Weekends</h3>
+                    <p class="text-gray-400">© 2025 Curiosity Weekends. Built for Innovation.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../data/achievementsData.js"></script>
+    <script src="../code/renderAchievements.js"></script>
+    
+    <!-- Minimal JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+
