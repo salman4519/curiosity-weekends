@@ -158,6 +158,16 @@
                 <a href="#sub-projects" class="nav-link">Sub Projects</a>
                 <a href="#join-community" class="nav-link">Join</a>
             </div>
+
+            <div id="auth-actions" class="hidden md:flex items-center space-x-4">
+                <button id="login-button" type="button" class="bg-white text-black px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors">Login</button>
+                <a id="profile-link" href="pages/profile.html" class="hidden">
+                    <div id="profile-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-semibold border border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </a>
+            </div>
+
             
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
@@ -176,6 +186,8 @@
                 <a href="#history" class="nav-link py-2">History</a>
                 <a href="#sub-projects" class="nav-link py-2">Sub Projects</a>
                 <a href="#join-community" class="nav-link py-2">Join</a>
+                <button id="mobile-login-button" type="button" class="nav-link py-2 text-left">Login</button>
+                <a id="mobile-profile-link" href="pages/profile.html" class="nav-link py-2 hidden"><i class="fas fa-user-circle mr-2"></i><span class="mobile-profile-label">Profile</span></a>
             </div>
         </div>
     </header>
@@ -197,6 +209,38 @@
                     style="animation-delay: 0.4s;">
                 Explore Projects <i class="fas fa-arrow-right ml-2"></i>
             </button>
+        </div>
+    </section>
+
+    <!-- Lab Status Section -->
+    <section id="lab-status" class="py-12 bg-white border-b-4 border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <div id="lab-status-card" class="bg-white rounded-xl shadow-xl p-8 border-2 border-gray-200 animate-fadeIn">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-3xl font-heading">Lab Status</h2>
+                        <div class="flex items-center space-x-2">
+                            <a id="lab-status-submit" href="pages/checklist.html" class="hidden text-sm bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors font-semibold" title="Submit Checklist">
+                                <i class="fas fa-edit mr-1"></i>Submit
+                            </a>
+                            <button id="refresh-status-btn" class="text-gray-500 hover:text-black transition-colors" title="Refresh Status">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="status-content" class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div id="status-indicator" class="w-16 h-16 rounded-full flex items-center justify-center text-2xl">
+                                <i class="fas fa-circle-notch fa-spin text-gray-400"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div id="status-text" class="text-xl font-semibold text-gray-500">Loading...</div>
+                            <div id="status-details" class="text-sm text-gray-400 mt-1">Fetching lab status...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -465,9 +509,9 @@
                         <i class="fas fa-tasks"></i>
                     </div>
                     <h3 class="text-2xl font-heading mb-4">Checklist System</h3>
-                    <p class="text-gray-600 mb-6">Organize tasks and track progress.</p>
-                    <a href="#" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors inline-block">
-                        Visit Site <i class="fas fa-external-link-alt ml-2"></i>
+                    <p class="text-gray-600 mb-6">Record lab opening and closing procedures.</p>
+                    <a href="pages/checklist.html" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors inline-block">
+                        Open Checklist <i class="fas fa-external-link-alt ml-2"></i>
                     </a>
                 </div>
                 
@@ -563,6 +607,13 @@
         </div>
     </footer>
 
+    <!-- Environment Configuration -->
+    <script src="config/env.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="code/auth.js"></script>
+    <script src="config/api.js"></script>
+
     <!-- Minimal JavaScript -->
     <script>
         // Mobile menu toggle
@@ -572,7 +623,7 @@
         });
 
         // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
+        document.querySelectorAll('#mobile-menu a, #mobile-menu button').forEach(link => {
             link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');
             });
@@ -632,6 +683,90 @@
                 }
             });
         });
+
+        // Lab Status API Configuration
+        const API_BASE_URL = 'http://localhost:4000/api'
+
+        // Fetch and display lab status
+        async function fetchLabStatus() {
+            const statusIndicator = document.getElementById('status-indicator');
+            const statusText = document.getElementById('status-text');
+            const statusDetails = document.getElementById('status-details');
+            const statusCard = document.getElementById('lab-status-card');
+            const labStatusSubmit = document.getElementById('lab-status-submit');
+
+            try {
+                // Show loading state
+                statusIndicator.innerHTML = '<i class="fas fa-circle-notch fa-spin text-gray-400"></i>';
+                statusText.textContent = 'Loading...';
+                statusDetails.textContent = 'Fetching lab status...';
+
+                const response = await fetch(`${API_BASE_URL}/lab-status`);
+                const data = await response.json();
+
+                if (data.status === 'open') {
+                    // Lab is open - green
+                    statusIndicator.innerHTML = '<i class="fas fa-check-circle text-green-500"></i>';
+                    statusIndicator.className = 'w-16 h-16 rounded-full flex items-center justify-center text-4xl bg-green-100';
+                    statusText.textContent = '✅ Lab is Open';
+                    statusText.className = 'text-xl font-semibold text-green-600';
+                    statusCard.className = 'bg-white rounded-xl shadow-xl p-8 border-2 border-green-500 animate-fadeIn';
+                    
+                    if (data.filledBy) {
+                        const lastUpdated = data.lastUpdated ? new Date(data.lastUpdated).toLocaleString() : 'Unknown';
+                        statusDetails.textContent = `Opened by ${data.filledBy} • ${lastUpdated}`;
+                    } else {
+                        statusDetails.textContent = 'Lab is currently open';
+                    }
+                    labStatusSubmit.classList.remove('hidden'); // Show submit button if lab is open
+                } else {
+                    // Lab is closed - red
+                    statusIndicator.innerHTML = '<i class="fas fa-times-circle text-red-500"></i>';
+                    statusIndicator.className = 'w-16 h-16 rounded-full flex items-center justify-center text-4xl bg-red-100';
+                    statusText.textContent = '🔴 Lab is Closed';
+                    statusText.className = 'text-xl font-semibold text-red-600';
+                    statusCard.className = 'bg-white rounded-xl shadow-xl p-8 border-2 border-red-500 animate-fadeIn';
+                    
+                    if (data.filledBy) {
+                        const lastUpdated = data.lastUpdated ? new Date(data.lastUpdated).toLocaleString() : 'Unknown';
+                        statusDetails.textContent = `Closed by ${data.filledBy} • ${lastUpdated}`;
+                    } else {
+                        statusDetails.textContent = 'Lab is currently closed';
+                    }
+                    labStatusSubmit.classList.add('hidden'); // Hide submit button if lab is closed
+                }
+            } catch (error) {
+                console.error('Error fetching lab status:', error);
+                // Show error state
+                statusIndicator.innerHTML = '<i class="fas fa-exclamation-triangle text-yellow-500"></i>';
+                statusIndicator.className = 'w-16 h-16 rounded-full flex items-center justify-center text-4xl bg-yellow-100';
+                statusText.textContent = '⚠️ Unable to fetch status';
+                statusText.className = 'text-xl font-semibold text-yellow-600';
+                statusDetails.textContent = 'Please check if the server is running';
+                statusCard.className = 'bg-white rounded-xl shadow-xl p-8 border-2 border-yellow-500 animate-fadeIn';
+                labStatusSubmit.classList.add('hidden'); // Hide submit button on error
+            }
+        }
+
+        // Refresh button handler
+        document.getElementById('refresh-status-btn').addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            icon.classList.add('fa-spin');
+            fetchLabStatus().finally(() => {
+                setTimeout(() => {
+                    icon.classList.remove('fa-spin');
+                }, 500);
+            });
+        });
+
+        // Fetch lab status on page load
+        fetchLabStatus();
+
+        // Auto-refresh every 30 seconds
+        setInterval(fetchLabStatus, 30000);
     </script>
 </body>
 </html>
+
+
+

@@ -143,6 +143,15 @@
                 <a href="../index.html#history" class="nav-link">History</a>
                 <a href="../index.html#sub-projects" class="nav-link">Sub Projects</a>
             </div>
+            <div id="auth-actions" class="hidden md:flex items-center space-x-4">
+                <button id="login-button" type="button" class="bg-white text-black px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors">Login</button>
+                <a id="profile-link" href="profile.html" class="hidden">
+                    <div id="profile-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-semibold border border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </a>
+            </div>
+
             
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
@@ -159,7 +168,8 @@
                 <a href="achievement.html" class="nav-link py-2">Achievements</a>
                 <a href="live activity.html" class="nav-link py-2">Live</a>
                 <a href="../index.html#history" class="nav-link py-2">History</a>
-                <a href="../index.html#sub-projects" class="nav-link py-2">Sub Projects</a>
+                <button id="mobile-login-button" type="button" class="nav-link py-2 text-left">Login</button>
+                <a id="mobile-profile-link" href="profile.html" class="nav-link py-2 hidden"><i class="fas fa-user-circle mr-2"></i><span class="mobile-profile-label">Profile</span></a>
             </div>
         </div>
     </header>
@@ -409,6 +419,13 @@
         renderProjects(projectsData.projects);
     </script>
     
+    <!-- Environment Configuration -->
+    <script src="../config/env.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="../code/auth.js"></script>
+    <script src="../config/api.js"></script>
+
     <!-- Minimal JavaScript -->
     <script>
         // Mobile menu toggle
@@ -418,7 +435,7 @@
         });
 
         // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
+        document.querySelectorAll('#mobile-menu a, #mobile-menu button').forEach(link => {
             link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');
             });
@@ -426,4 +443,7 @@
     </script>
 </body>
 </html>
+
+
+
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Members - Curiosity Weekends</title>
+    <title>Achievements - Curiosity Weekends</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,28 +70,13 @@
             width: 100%;
         }
         
-        .member-card {
+        .achievement-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
-        .member-card:hover {
+        .achievement-card:hover {
             transform: translateY(-8px) scale(1.02);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-        
-        .status-dot {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 14px;
-            height: 14px;
-            background-color: #10b981;
-            border: 3px solid white;
-            border-radius: 50%;
-        }
-        
-        .status-dot.offline {
-            background-color: #6b7280;
         }
     </style>
 </head>
@@ -108,13 +93,22 @@
             <!-- Navigation Links -->
             <div class="hidden md:flex space-x-6">
                 <a href="../index.html#home" class="nav-link">Home</a>
-                <a href="members.html" class="nav-link text-white font-semibold">Members</a>
+                <a href="members.html" class="nav-link">Members</a>
                 <a href="projects.html" class="nav-link">Projects</a>
-                <a href="achievement.html" class="nav-link">Achievements</a>
+                <a href="achievement.html" class="nav-link text-white font-semibold">Achievements</a>
                 <a href="live activity.html" class="nav-link">Live</a>
                 <a href="../index.html#history" class="nav-link">History</a>
                 <a href="../index.html#sub-projects" class="nav-link">Sub Projects</a>
             </div>
+            <div id="auth-actions" class="hidden md:flex items-center space-x-4">
+                <button id="login-button" type="button" class="bg-white text-black px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors">Login</button>
+                <a id="profile-link" href="profile.html" class="hidden">
+                    <div id="profile-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-semibold border border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </a>
+            </div>
+
             
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
@@ -126,12 +120,13 @@
         <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
             <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
                 <a href="../index.html#home" class="nav-link py-2">Home</a>
-                <a href="members.html" class="nav-link py-2 font-semibold">Members</a>
+                <a href="members.html" class="nav-link py-2">Members</a>
                 <a href="projects.html" class="nav-link py-2">Projects</a>
-                <a href="achievement.html" class="nav-link py-2">Achievements</a>
+                <a href="achievement.html" class="nav-link py-2 font-semibold">Achievements</a>
                 <a href="live activity.html" class="nav-link py-2">Live</a>
                 <a href="../index.html#history" class="nav-link py-2">History</a>
-                <a href="../index.html#sub-projects" class="nav-link py-2">Sub Projects</a>
+                <button id="mobile-login-button" type="button" class="nav-link py-2 text-left">Login</button>
+                <a id="mobile-profile-link" href="profile.html" class="nav-link py-2 hidden"><i class="fas fa-user-circle mr-2"></i><span class="mobile-profile-label">Profile</span></a>
             </div>
         </div>
     </header>
@@ -140,40 +135,47 @@
     <section class="bg-gradient-to-br from-black via-gray-900 to-black text-white pt-32 pb-20">
         <div class="container mx-auto px-4 text-center">
             <h1 class="text-5xl md:text-7xl font-heading mb-6 animate-fadeIn">
-                Our Members
+                Achievements
             </h1>
             <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto animate-slideUp">
-                Meet the innovative minds that make Curiosity Weekends a hub of creativity and innovation.
+                Celebrate our milestones and the successes of our community.
             </p>
         </div>
     </section>
 
-    <!-- Members Grid -->
+    <!-- Stats Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div id="stats-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Stats are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Achievements -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Recent Achievements
+            </h2>
+            
+            <!-- Achievements will be dynamically loaded from achievementsData.js -->
+            <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievements are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Timeline -->
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-4">
-            <!-- Search and Filter Section -->
-            <div class="mb-12 flex flex-col md:flex-row justify-between items-center gap-4">
-                <div class="relative flex-1 max-w-md">
-                    <input type="text" placeholder="Search members..." 
-                           class="w-full px-4 py-3 pl-12 rounded-lg border-2 border-gray-300 focus:border-black focus:outline-none transition-colors">
-                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                </div>
-                <div class="flex gap-2">
-                    <button class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors">
-                        All Members
-                    </button>
-                    <button class="px-4 py-2 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-colors">
-                        Active
-                    </button>
-                    <button class="px-4 py-2 bg-gray-200 text-black rounded-lg hover:bg-gray-300 transition-colors">
-                        Alumni
-                    </button>
-                </div>
-            </div>
-
-            <!-- Members will be dynamically loaded from membersData.js -->
-            <div id="members-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                <!-- Members are loaded dynamically via JavaScript -->
+            <h2 class="text-4xl md:text-5xl font-heading text-center mb-12 animate-fadeIn">
+                Timeline of Milestones
+            </h2>
+            
+            <!-- Milestones will be dynamically loaded from achievementsData.js -->
+            <div id="timeline-container" class="max-w-3xl mx-auto">
+                <!-- Timeline items are loaded dynamically via JavaScript -->
             </div>
         </div>
     </section>
@@ -206,9 +208,16 @@
     </footer>
 
     <!-- JavaScript Files -->
-    <script src="../data/membersData.js"></script>
-    <script src="../code/renderMembers.js"></script>
+    <script src="../data/achievementsData.js"></script>
+    <script src="../code/renderAchievements.js"></script>
     
+    <!-- Environment Configuration -->
+    <script src="../config/env.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="../code/auth.js"></script>
+    <script src="../config/api.js"></script>
+
     <!-- Minimal JavaScript -->
     <script>
         // Mobile menu toggle
@@ -218,7 +227,7 @@
         });
 
         // Close mobile menu when clicking a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
+        document.querySelectorAll('#mobile-menu a, #mobile-menu button').forEach(link => {
             link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');
             });
@@ -226,4 +235,7 @@
     </script>
 </body>
 </html>
+
+
+
 

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Activity - Curiosity Weekends</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Bangers', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.6s ease-in-out',
+                        'slideUp': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .status-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 14px;
+            height: 14px;
+            background-color: #10b981;
+            border: 3px solid white;
+            border-radius: 50%;
+            animation: pulse-slow 2s infinite;
+        }
+        
+        .activity-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-body">
+    
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 bg-black text-white z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-heading tracking-wide">
+                <a href="../index.html" class="hover:text-gray-300 transition-colors">CW</a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="../index.html#home" class="nav-link">Home</a>
+                <a href="members.html" class="nav-link">Members</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="achievement.html" class="nav-link">Achievements</a>
+                <a href="live activity.html" class="nav-link text-white font-semibold">Live</a>
+                <a href="checklist.html" class="nav-link">Checklist</a>
+            </div>
+
+            <div id="auth-actions" class="hidden md:flex items-center space-x-4">
+                <button id="login-button" type="button" class="bg-white text-black px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors">Login</button>
+                <a id="profile-link" href="profile.html" class="hidden">
+                    <div id="profile-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-semibold border border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </a>
+            </div>
+
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="../index.html#home" class="nav-link py-2">Home</a>
+                <a href="members.html" class="nav-link py-2">Members</a>
+                <a href="projects.html" class="nav-link py-2">Projects</a>
+                <a href="achievement.html" class="nav-link py-2">Achievements</a>
+                <a href="live activity.html" class="nav-link py-2 font-semibold">Live</a>
+                <a href="checklist.html" class="nav-link py-2">Checklist</a>
+                <button id="mobile-login-button" type="button" class="nav-link py-2 text-left">Login</button>
+                <a id="mobile-profile-link" href="profile.html" class="nav-link py-2 hidden"><i class="fas fa-user-circle mr-2"></i><span class="mobile-profile-label">Profile</span></a>
+                <a href="../index.html#history" class="nav-link py-2">History</a>
+                <a href="../index.html#sub-projects" class="nav-link py-2">Sub Projects</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-black via-gray-900 to-black text-white pt-32 pb-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="inline-block mb-4">
+                <span class="inline-flex items-center px-4 py-2 bg-green-500 rounded-full text-sm font-semibold animate-pulse-slow">
+                    <span class="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></span>
+                    LIVE
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-heading mb-6 animate-fadeIn">
+                Live Activity
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto animate-slideUp">
+                See what's happening right now at Curiosity Weekends
+            </p>
+        </div>
+    </section>
+
+    <!-- Quick Check-In CTA -->
+    <section class="py-6 bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-heading text-black">Quick Check-In</h2>
+                    <p class="text-sm text-gray-500">Let the team know you're in the lab and what you're working on.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="quick-checkin-button" type="button" class="hidden px-5 py-3 bg-black text-white rounded-lg font-semibold hover:bg-gray-800 transition-colors flex items-center gap-2">
+                        <i class="fas fa-check"></i>
+                        Check In Now
+                    </button>
+                    <span id="quick-checkin-hint" class="text-sm text-gray-400">
+                        <i class="fas fa-info-circle mr-1"></i>Login to enable quick check-ins.
+                    </span>
+                </div>
+            </div>
+            <div id="quick-checkin-message" class="hidden mt-4 px-4 py-3 rounded-lg border-2"></div>
+        </div>
+    </section>
+
+    <!-- Real-time Stats -->
+    <section class="py-12 bg-gray-50 border-b-4 border-black">
+        <div class="container mx-auto px-4">
+            <div id="live-stats-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Stats are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Currently Active Members -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-heading animate-fadeIn">
+                    Currently Active
+                </h2>
+                <button id="refresh-active-btn" class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors text-sm">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh
+                </button>
+            </div>
+            
+            <!-- Active members will be dynamically loaded from liveActivityData.js -->
+            <div id="active-members-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Active members are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>    <!-- Checklist Timeline Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-heading animate-fadeIn">
+                    Lab Open/Close Timeline
+                </h2>
+                <button id="refresh-checklist-btn" class="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors text-sm">
+                    <i class="fas fa-sync-alt mr-2"></i>Refresh
+                </button>
+            </div>
+            
+            <!-- Checklist timeline will be loaded dynamically -->
+            <div id="checklist-timeline" class="max-w-4xl mx-auto space-y-4">
+                <div class="text-center text-gray-500 py-8">
+                    <i class="fas fa-circle-notch fa-spin text-2xl mb-2"></i>
+                    <p>Loading checklist history...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Activity Feed -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-heading mb-12 animate-fadeIn">
+                Recent Activity Feed
+            </h2>
+            
+            <!-- Recent activities will be dynamically loaded from liveActivityData.js -->
+            <div id="activities-container" class="max-w-3xl mx-auto space-y-4">
+                <!-- Activities are loaded dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-heading mb-2">Curiosity Weekends</h3>
+                    <p class="text-gray-400">© 2025 Curiosity Weekends. Built for Innovation.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Environment Configuration -->
+    <script src="../config/env.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="../code/auth.js"></script>
+    <script src="../config/api.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        const API_BASE_URL = 'http://localhost:4000/api'
+
+        const statsGrid = document.getElementById('live-stats-grid');
+        const activeMembersGrid = document.getElementById('active-members-grid');
+        const activitiesContainer = document.getElementById('activities-container');
+        const timelineContainer = document.getElementById('checklist-timeline');
+        const refreshActiveBtn = document.getElementById('refresh-active-btn');
+        const refreshChecklistBtn = document.getElementById('refresh-checklist-btn');
+        const checkInButton = document.getElementById('quick-checkin-button');
+        const checkInHint = document.getElementById('quick-checkin-hint');
+        const checkInMessage = document.getElementById('quick-checkin-message');
+        let checkInMessageTimeout = null;
+        let activeMembersCache = [];
+
+        const QUICK_CHECK_MODES = {
+            CHECK_IN: 'check-in',
+            CHECK_OUT: 'check-out'
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeLiveActivityPage();
+        });
+
+        async function initializeLiveActivityPage() {
+            if (!API_BASE_URL) return;
+            attachEventHandlers();
+            updateQuickCheckInUI();
+            await loadAllLiveActivityData();
+        }
+
+        function attachEventHandlers() {
+            refreshActiveBtn?.addEventListener('click', async () => {
+                toggleLoading(refreshActiveBtn, true);
+                await Promise.all([
+                    loadLiveActivityStats(),
+                    loadActiveMembers()
+                ]);
+                toggleLoading(refreshActiveBtn, false);
+            });
+
+            refreshChecklistBtn?.addEventListener('click', async function () {
+                const icon = this.querySelector('i');
+                icon?.classList.add('fa-spin');
+                await fetchChecklistTimeline();
+                setTimeout(() => icon?.classList.remove('fa-spin'), 500);
+            });
+
+            checkInButton?.addEventListener('click', handleQuickCheckIn);
+            window.addEventListener('cw-profile-change', updateQuickCheckInUI);
+            window.addEventListener('storage', updateQuickCheckInUI);
+        }
+
+        function getCurrentProfile() {
+            return window.CWAuth?.getProfile?.() || null;
+        }
+ 
+        function toggleLoading(button, isLoading) {
+            if (!button) return;
+            if (isLoading) {
+                button.setAttribute('disabled', 'disabled');
+                button.classList.add('opacity-60');
+            } else {
+                button.removeAttribute('disabled');
+                button.classList.remove('opacity-60');
+            }
+        }
+
+        async function handleQuickCheckIn() {
+            const profile = window.CWAuth?.getProfile?.();
+            if (!profile || !profile.name) {
+                showActivityMessage('error', 'Please sign in with Google and set your name in the profile page to check in.');
+                return;
+            }
+
+            const mode = checkInButton?.dataset?.mode === QUICK_CHECK_MODES.CHECK_OUT
+                ? QUICK_CHECK_MODES.CHECK_OUT
+                : QUICK_CHECK_MODES.CHECK_IN;
+
+            toggleLoading(checkInButton, true);
+            showActivityMessage('info', mode === QUICK_CHECK_MODES.CHECK_IN ? 'Checking you in...' : 'Checking you out...');
+
+            try {
+                if (mode === QUICK_CHECK_MODES.CHECK_IN) {
+                    await performQuickCheckIn(profile);
+                } else {
+                    await performQuickCheckOut(profile);
+                }
+
+                await Promise.all([
+                    loadLiveActivityStats(),
+                    loadActiveMembers(),
+                    loadActivityFeed()
+                ]);
+                updateQuickCheckInUI();
+            } catch (error) {
+                console.error('Error during quick check action:', error);
+                showActivityMessage('error', error.message || 'Unable to update your check-in status.');
+            } finally {
+                toggleLoading(checkInButton, false);
+                setTimeout(() => hideActivityMessage(), 3500);
+            }
+        }
+
+        async function performQuickCheckIn(profile) {
+            const checkInPayload = {
+                name: profile.name,
+                position: profile.role || 'Community Member',
+                workingOn: profile.projectOrFocusArea || 'General Lab Activity',
+                googleId: profile.googleId || profile.uid || '',
+                email: profile.email || '',
+                avatarUrl: profile.avatarUrl || '',
+                action: 'checkin'
+            };
+
+            const liveActivityPayload = {
+                name: profile.name,
+                role: profile.role || 'Community Member',
+                project: profile.projectOrFocusArea || 'General Lab Activity',
+                activityType: 'Check-In',
+                status: 'active',
+                notes: 'Quick check-in via Live Activity page.'
+            };
+
+            const checkInResponse = await fetch(`${API_BASE_URL}/checkins`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(checkInPayload)
+            });
+            const checkInResult = await checkInResponse.json();
+            if (!checkInResponse.ok || !checkInResult.success) {
+                throw new Error(checkInResult.message || 'Failed to record check-in');
+            }
+
+            const liveActivityResponse = await fetch(`${API_BASE_URL}/live-activities`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(liveActivityPayload)
+            });
+            const liveActivityResult = await liveActivityResponse.json();
+            if (!liveActivityResponse.ok || !liveActivityResult.success) {
+                throw new Error(liveActivityResult.message || 'Failed to record live activity');
+            }
+
+            showActivityMessage('success', `Checked in as ${profile.name}!`);
+        }
+
+        async function performQuickCheckOut(profile) {
+            const liveActivityPayload = {
+                name: profile.name,
+                role: profile.role || 'Community Member',
+                project: profile.projectOrFocusArea || 'General Lab Activity',
+                activityType: 'Check-Out',
+                status: 'offline',
+                notes: 'Checked out via Live Activity page.'
+            };
+
+            const checkoutNote = profile.projectOrFocusArea ? `${profile.projectOrFocusArea} (Checked out)` : 'Checked out';
+
+            const checkOutPayload = {
+                name: profile.name,
+                position: profile.role || 'Community Member',
+                workingOn: checkoutNote,
+                googleId: profile.googleId || profile.uid || '',
+                email: profile.email || '',
+                avatarUrl: profile.avatarUrl || '',
+                action: 'checkout'
+            };
+
+            const liveActivityResponse = await fetch(`${API_BASE_URL}/live-activities`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(liveActivityPayload)
+            });
+            const liveActivityResult = await liveActivityResponse.json();
+            if (!liveActivityResponse.ok || !liveActivityResult.success) {
+                throw new Error(liveActivityResult.message || 'Failed to record check-out activity');
+            }
+
+            const checkOutResponse = await fetch(`${API_BASE_URL}/checkins`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(checkOutPayload)
+            });
+            const checkOutResult = await checkOutResponse.json();
+            if (!checkOutResponse.ok || !checkOutResult.success) {
+                throw new Error(checkOutResult.message || 'Failed to record check-out');
+            }
+
+            showActivityMessage('success', `Checked out. See you soon, ${profile.name}!`);
+        }
+
+        async function loadAllLiveActivityData() {
+            await Promise.all([
+                loadLiveActivityStats(),
+                loadActiveMembers(),
+                loadActivityFeed(),
+                fetchChecklistTimeline()
+            ]);
+
+            setInterval(fetchChecklistTimeline, 60000);
+        }
+
+        async function loadLiveActivityStats() {
+            if (!API_BASE_URL || !statsGrid) return;
+            statsGrid.innerHTML = loadingCardSkeleton(4);
+            try {
+                const response = await fetch(`${API_BASE_URL}/live-activities/stats`);
+                const result = await response.json();
+                if (result.success) {
+                    renderStats(result.data);
+                } else {
+                    throw new Error(result.message || 'Unable to load stats');
+                }
+            } catch (error) {
+                console.error('Error loading live activity stats:', error);
+                renderStats(null);
+            }
+        }
+
+        function renderStats(stats) {
+            if (!stats) {
+                statsGrid.innerHTML = emptyCard('No stats available yet. Add an activity to see live data.');
+                return;
+            }
+
+            const lastUpdatedText = stats.lastUpdate
+                ? `${formatRelativeTime(stats.lastUpdate)}${stats.lastUpdatedBy ? ` • ${stats.lastUpdatedBy}` : ''}`
+                : 'No updates yet';
+
+            const cards = [
+                {
+                    label: 'Active Members',
+                    value: stats.activeCount || 0,
+                    icon: 'fa-users',
+                    accent: 'bg-green-100 text-green-700'
+                },
+                {
+                    label: 'Total Updates',
+                    value: stats.totalEntries || 0,
+                    icon: 'fa-bolt',
+                    accent: 'bg-blue-100 text-blue-700'
+                },
+                {
+                    label: 'Projects Monitored',
+                    value: stats.projectCount || 0,
+                    icon: 'fa-sitemap',
+                    accent: 'bg-indigo-100 text-indigo-700'
+                },
+                {
+                    label: 'Last Update',
+                    value: lastUpdatedText,
+                    icon: 'fa-clock',
+                    accent: 'bg-orange-100 text-orange-700',
+                    isText: true
+                }
+            ];
+
+            statsGrid.innerHTML = cards.map(card => `
+                <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 flex items-start space-x-4">
+                    <div class="${card.accent} rounded-full w-12 h-12 flex items-center justify-center">
+                        <i class="fas ${card.icon}"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm uppercase tracking-wider text-gray-500">${card.label}</p>
+                        <p class="text-2xl font-heading text-black mt-1 ${card.isText ? 'text-base font-semibold' : ''}">
+                            ${card.value}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadActiveMembers() {
+            if (!API_BASE_URL || !activeMembersGrid) return;
+            activeMembersGrid.innerHTML = loadingCardSkeleton(6, 'h-56');
+            try {
+                const response = await fetch(`${API_BASE_URL}/users?checkedIn=true`);
+                const result = await response.json();
+                if (result.success) {
+                    activeMembersCache = Array.isArray(result.data) ? result.data : [];
+                    renderActiveMembers(activeMembersCache);
+                    updateQuickCheckInUI();
+                } else {
+                    throw new Error(result.message || 'Unable to load active members');
+                }
+            } catch (error) {
+                console.error('Error loading active members:', error);
+                activeMembersCache = [];
+                renderActiveMembers([]);
+                updateQuickCheckInUI();
+            }
+        }
+
+        function renderActiveMembers(members) {
+            if (!Array.isArray(members) || !members.length) {
+                activeMembersGrid.innerHTML = emptyCard('No one is currently checked in.');
+                return;
+            }
+
+            activeMembersGrid.innerHTML = members.map(member => {
+                const initials = getInitials(member.name);
+                const statusStyles = getStatusStyles('active');
+                const relativeTime = formatRelativeTime(member.updatedAt || member.lastSyncedAt || member.createdAt);
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 activity-card">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Active</div>
+                                <h3 class="text-2xl font-heading text-black mt-1">${escapeHtml(member.name)}</h3>
+                                ${member.role ? `<p class="text-gray-500">${escapeHtml(member.role)}</p>` : ''}
+                            </div>
+                            <div class="relative">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-black to-gray-700 text-white flex items-center justify-center text-lg font-semibold">
+                                    ${initials}
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-4 h-4 border-2 border-white rounded-full ${statusStyles.dot}"></span>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2 text-sm text-gray-600">
+                            ${member.projectOrFocusArea ? `<div class="flex items-center"><i class="fas fa-project-diagram mr-2 text-gray-400"></i><span>${escapeHtml(member.projectOrFocusArea)}</span></div>` : ''}
+                            ${member.skills && member.skills.length ? `<div class="flex flex-wrap gap-2">${member.skills.slice(0, 3).map(skill => `<span class="px-2 py-1 bg-gray-100 rounded-full text-xs">${escapeHtml(skill)}</span>`).join('')}</div>` : ''}
+                            <div class="flex items-center text-gray-400 text-xs">
+                                <i class="fas fa-clock mr-1"></i><span>${relativeTime}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadActivityFeed() {
+            if (!API_BASE_URL || !activitiesContainer) return;
+            activitiesContainer.innerHTML = loadingCardSkeleton(4, 'h-28');
+            try {
+                const response = await fetch(`${API_BASE_URL}/live-activities/feed`);
+                const result = await response.json();
+                if (result.success) {
+                    renderActivityFeed(result.data || []);
+                } else {
+                    throw new Error(result.message || 'Unable to load activity feed');
+                }
+            } catch (error) {
+                console.error('Error loading activity feed:', error);
+                renderActivityFeed([]);
+            }
+        }
+
+        function renderActivityFeed(activities) {
+            if (!activities.length) {
+                activitiesContainer.innerHTML = emptyCard('No updates yet. Be the first to share what you are working on.');
+                return;
+            }
+
+            activitiesContainer.innerHTML = activities.map(activity => {
+                const formattedDate = formatDateTime(activity.createdAt);
+                return `
+                    <div class="bg-white rounded-xl shadow-md p-5 border border-gray-100">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-heading text-black">${escapeHtml(activity.name)}</h3>
+                                ${activity.role ? `<p class="text-sm text-gray-500">${escapeHtml(activity.role)}</p>` : ''}
+                            </div>
+                            <span class="text-xs text-gray-400 flex items-center"><i class="fas fa-clock mr-1"></i>${formattedDate}</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-sm text-gray-600">
+                            ${activity.project ? `<div><i class="fas fa-project-diagram mr-2 text-gray-400"></i>${escapeHtml(activity.project)}</div>` : ''}
+                            ${activity.activityType ? `<div><i class="fas fa-laptop-code mr-2 text-gray-400"></i>${escapeHtml(activity.activityType)}</div>` : ''}
+                            ${activity.activeDuration ? `<div><i class="fas fa-stopwatch mr-2 text-gray-400"></i>${escapeHtml(activity.activeDuration)}</div>` : ''}
+                        </div>
+                        ${activity.notes ? `<p class="mt-3 text-sm text-gray-600 leading-relaxed">${escapeHtml(activity.notes)}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+        function loadingCardSkeleton(count = 1, heightClass = 'h-32') {
+            return Array.from({ length: count }).map(() => `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 animate-pulse">
+                    <div class="${heightClass} bg-gray-100 rounded-xl"></div>
+                </div>
+            `).join('');
+        }
+
+        function errorCard(message) {
+            return `
+                <div class="bg-white border border-red-200 rounded-2xl p-6 text-red-600">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle mr-3"></i>
+                        <span>${message}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function emptyCard(message) {
+            return `
+                <div class="bg-white border border-dashed border-gray-300 rounded-2xl p-8 text-center text-gray-500">
+                    <i class="fas fa-info-circle text-2xl mb-3"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        function getStatusStyles(status = 'active') {
+            const styles = {
+                active: { dot: 'bg-green-500', text: 'text-green-600' },
+                away: { dot: 'bg-yellow-500', text: 'text-yellow-600' },
+                offline: { dot: 'bg-gray-400', text: 'text-gray-500' }
+            };
+            return styles[status] || styles.active;
+        }
+
+        function formatRelativeTime(dateString) {
+            if (!dateString) return 'Just now';
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = date.getTime() - now.getTime();
+            const diffMinutes = Math.round(diffMs / 60000);
+
+            const formatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+            if (Math.abs(diffMinutes) < 1) return 'Just now';
+            if (Math.abs(diffMinutes) < 60) return formatter.format(diffMinutes, 'minute');
+
+            const diffHours = Math.round(diffMinutes / 60);
+            if (Math.abs(diffHours) < 24) return formatter.format(diffHours, 'hour');
+
+            const diffDays = Math.round(diffHours / 24);
+            return formatter.format(diffDays, 'day');
+        }
+
+        function formatDateTime(dateString) {
+            if (!dateString) return 'Unknown time';
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function getInitials(name = '') {
+            return name.split(' ')
+                .filter(Boolean)
+                .map(part => part[0])
+                .join('')
+                .substring(0, 2)
+                .toUpperCase() || 'CW';
+        }
+
+        function escapeHtml(str = '') {
+            return str.replace(/[&<>'"]/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char] || char);
+        }
+
+        function capitalise(str = '') {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Checklist timeline (existing functionality)
+        async function fetchChecklistTimeline() {
+            if (!API_BASE_URL || !timelineContainer) return;
+            timelineContainer.innerHTML = `
+                <div class="text-center text-gray-500 py-8">
+                    <i class="fas fa-circle-notch fa-spin text-2xl mb-2"></i>
+                    <p>Loading checklist history...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/checklists?limit=20`);
+                const result = await response.json();
+
+                if (!result.success || !result.data || result.data.length === 0) {
+                    timelineContainer.innerHTML = `
+                        <div class="text-center text-gray-500 py-12">
+                            <i class="fas fa-clipboard-list text-4xl mb-4 text-gray-300"></i>
+                            <p class="text-lg">No checklist entries found.</p>
+                            <p class="text-sm mt-2">Checklists will appear here once they are created.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const checklists = result.data;
+                timelineContainer.innerHTML = checklists.map(checklist => {
+                    const date = new Date(checklist.timestamp);
+                    const formattedDate = date.toLocaleDateString('en-US', { 
+                        month: 'short', 
+                        day: 'numeric', 
+                        year: 'numeric' 
+                    });
+                    const formattedTime = date.toLocaleTimeString('en-US', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+                    const isOpen = checklist.type === 'open';
+
+                    return `
+                        <div class="activity-card bg-white rounded-lg shadow-md p-6 border-l-4 ${isOpen ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-start space-x-4 flex-grow">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <div class="w-12 h-12 ${isOpen ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'} rounded-full flex items-center justify-center">
+                                            <i class="fas ${isOpen ? 'fa-door-open' : 'fa-door-closed'} text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <h3 class="text-xl font-heading ${isOpen ? 'text-green-700' : 'text-red-700'}">Lab ${isOpen ? 'Opened' : 'Closed'}</h3>
+                                            <span class="px-2 py-1 ${isOpen ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'} rounded text-xs font-semibold">
+                                                ${(isOpen ? 'Opened' : 'Closed').toUpperCase()}
+                                            </span>
+                                        </div>
+                                        <p class="text-gray-600 mb-2">
+                                            <i class="fas fa-user mr-1"></i>
+                                            <span class="font-semibold">${escapeHtml(checklist.filledBy || 'Unknown')}</span>
+                                        </p>
+                                        <p class="text-sm text-gray-500 mb-3">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            ${formattedDate} at ${formattedTime}
+                                        </p>
+                                        ${Array.isArray(checklist.tasksCompleted) && checklist.tasksCompleted.length ? `
+                                            <div class="text-sm text-gray-600">
+                                                <i class="fas fa-tasks mr-1"></i>
+                                                Tasks: ${checklist.tasksCompleted.filter(t => t.isDone).length}/${checklist.tasksCompleted.length} completed
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error fetching checklist timeline:', error);
+                timelineContainer.innerHTML = '<div class="text-center text-gray-500 py-12">'
+                    + '<i class="fas fa-clipboard-list text-4xl mb-4 text-gray-300"></i>'
+                    + '<p class="text-lg">No checklist entries found.</p>'
+                    + '<p class="text-sm mt-2">Checklists will appear here once they are created.</p>'
+                    + '</div>';
+            }
+        }
+
+        function updateQuickCheckInUI() {
+            const profile = window.CWAuth?.getProfile?.();
+            const isLoggedIn = !!(profile && profile.name);
+ 
+             if (!checkInButton || !checkInHint) return;
+ 
+             if (isLoggedIn) {
+                 checkInButton.classList.remove('hidden');
+                 checkInButton.removeAttribute('disabled');
+                 checkInButton.classList.remove('opacity-60');
+                checkInHint.classList.remove('hidden');
+                 const isActive = isProfileActive(profile);
+                 setQuickCheckInMode(isActive ? QUICK_CHECK_MODES.CHECK_OUT : QUICK_CHECK_MODES.CHECK_IN);
+ 
+                 checkInHint.textContent = isActive
+                     ? `Currently checked in as ${profile.name}.`
+                     : `Ready to check in as ${profile.name}.`;
+                 checkInHint.classList.remove('text-gray-400');
+                 checkInHint.classList.add('text-gray-600');
+             } else {
+                 checkInButton.classList.add('hidden');
+                 checkInButton.setAttribute('disabled', 'disabled');
+                 checkInButton.classList.add('opacity-60');
+                 checkInButton.dataset.mode = QUICK_CHECK_MODES.CHECK_IN;
+                 checkInButton.innerHTML = '<i class="fas fa-check"></i> Check In Now';
+ 
+                 checkInHint.innerHTML = '<i class="fas fa-info-circle mr-1"></i>Login to enable quick check-ins.';
+                 checkInHint.classList.remove('text-gray-600');
+                 checkInHint.classList.add('text-gray-400');
+                checkInHint.classList.remove('hidden');
+             }
+         }
+ 
+         function isProfileActive(profile) {
+            if (!profile || !Array.isArray(activeMembersCache)) {
+                return false;
+            }
+            const targetId = (profile.googleId || profile.uid || '').trim().toLowerCase();
+            if (targetId) {
+                const matchById = activeMembersCache.some((member) => String(member.googleId || '').trim().toLowerCase() === targetId);
+                if (matchById) return true;
+            }
+            if (!profile.name) return false;
+            const targetName = profile.name.trim().toLowerCase();
+            return activeMembersCache.some((member) => String(member.name || '').trim().toLowerCase() === targetName);
+        }
+
+        function setQuickCheckInMode(mode) {
+            if (!checkInButton) return;
+            if (mode === QUICK_CHECK_MODES.CHECK_OUT) {
+                checkInButton.dataset.mode = QUICK_CHECK_MODES.CHECK_OUT;
+                checkInButton.innerHTML = '<i class="fas fa-sign-out-alt"></i> Check Out';
+            } else {
+                checkInButton.dataset.mode = QUICK_CHECK_MODES.CHECK_IN;
+                checkInButton.innerHTML = '<i class="fas fa-check"></i> Check In Now';
+            }
+        }
+
+        function showActivityMessage(type, text) {
+            if (!checkInMessage) return;
+            const styles = {
+                success: 'border-green-500 bg-green-50 text-green-700',
+                error: 'border-red-500 bg-red-50 text-red-700',
+                info: 'border-blue-500 bg-blue-50 text-blue-700'
+            };
+            const selected = styles[type] ? styles[type] : styles.info;
+            checkInMessage.className = `mt-4 px-4 py-3 rounded-lg border-2 ${selected}`;
+            checkInMessage.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    <span>${text}</span>
+                </div>
+            `;
+            checkInMessage.classList.remove('hidden');
+
+            if (checkInMessageTimeout) {
+                clearTimeout(checkInMessageTimeout);
+            }
+            checkInMessageTimeout = setTimeout(() => {
+                hideActivityMessage();
+            }, 4000);
+        }
+
+        function hideActivityMessage() {
+            if (!checkInMessage) return;
+            checkInMessage.classList.add('hidden');
+            checkInMessage.innerHTML = '';
+            if (checkInMessageTimeout) {
+                clearTimeout(checkInMessageTimeout);
+                checkInMessageTimeout = null;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

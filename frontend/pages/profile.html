@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Curiosity Weekends</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <script>
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['Bangers', 'cursive'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#000000',
+                            light: '#111111'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-black font-body">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 bg-black text-white z-50 shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-heading tracking-wide">
+                <a href="../index.html" class="hover:text-gray-300 transition-colors">CW</a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6">
+                <a href="../index.html#home" class="nav-link">Home</a>
+                <a href="members.html" class="nav-link">Members</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="achievement.html" class="nav-link">Achievements</a>
+                <a href="live activity.html" class="nav-link">Live</a>
+                <a href="checklist.html" class="nav-link">Checklist</a>
+                <a href="profile.html" class="nav-link text-white font-semibold">Profile</a>
+            </div>
+
+            <div id="auth-actions" class="hidden md:flex items-center space-x-4">
+                <button id="login-button" type="button" class="bg-white text-black px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-200 transition-colors">Login</button>
+                <a id="profile-link" href="profile.html" class="hidden">
+                    <div id="profile-avatar" class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-semibold border border-white/30">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-gray-800">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="../index.html#home" class="nav-link py-2">Home</a>
+                <a href="members.html" class="nav-link py-2">Members</a>
+                <a href="projects.html" class="nav-link py-2">Projects</a>
+                <a href="achievement.html" class="nav-link py-2">Achievements</a>
+                <a href="live activity.html" class="nav-link py-2">Live</a>
+                <a href="checklist.html" class="nav-link py-2">Checklist</a>
+                <a href="profile.html" class="nav-link py-2 font-semibold">Profile</a>
+                <button id="mobile-login-button" type="button" class="nav-link py-2 text-left hidden">Login</button>
+                <a id="mobile-profile-link" href="profile.html" class="nav-link py-2 hidden"><i class="fas fa-user-circle mr-2"></i><span class="mobile-profile-label">Profile</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-28 pb-16">
+        <section class="bg-gradient-to-br from-black via-gray-900 to-black text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-6xl font-heading mb-4">My Profile</h1>
+                <p class="max-w-2xl mx-auto text-gray-300">
+                    Manage the details the community sees about you. Update your role, focus area, and the projects you are building.
+                </p>
+            </div>
+        </section>
+
+        <section class="container mx-auto px-4 mt-12 grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <!-- Profile Overview -->
+            <aside class="xl:col-span-1 bg-white rounded-3xl shadow-xl border border-gray-100 p-8 sticky top-36 h-full">
+                <div class="flex flex-col items-center text-center">
+                    <div id="profile-preview-avatar" class="w-24 h-24 rounded-full bg-black text-white flex items-center justify-center text-2xl font-semibold shadow-lg border border-gray-200">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h2 id="profile-preview-name" class="text-2xl font-heading mt-4">Your Name</h2>
+                    <p id="profile-preview-role" class="text-gray-500">Role / Title</p>
+
+                    <div class="mt-6 w-full text-left space-y-4">
+                        <div>
+                            <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400">Primary Focus</h3>
+                            <p id="profile-preview-focus" class="text-base text-gray-700 mt-1">Set your project or focus area.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400">Bio</h3>
+                            <p id="profile-preview-bio" class="text-sm text-gray-600 mt-1 leading-relaxed">Tell the community a little about yourself.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-2">Skills</h3>
+                            <div id="profile-preview-skills" class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs">Add your skills</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400 mb-2">Links</h3>
+                            <div id="profile-preview-links" class="flex items-center gap-4 text-black"></div>
+                        </div>
+                    </div>
+
+                    <button id="logout-button" type="button" class="mt-8 text-sm font-semibold text-red-500 hover:text-red-600 transition-colors">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Sign out
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Profile Form -->
+            <section class="xl:col-span-2 bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-heading">Profile Details</h2>
+                        <p class="text-gray-500 text-sm">Update your profile to help others collaborate with you.</p>
+                    </div>
+                    <a href="../index.html" class="text-sm text-gray-500 hover:text-black transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to home
+                    </a>
+                </div>
+
+                <div id="profile-message" class="hidden mb-6 px-4 py-3 rounded-lg border-2"></div>
+
+                <div id="profile-login-required" class="hidden mb-6 px-4 py-3 rounded-lg border-2 border-blue-500 bg-blue-50 text-blue-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <span class="text-sm sm:text-base flex-1"><i class="fas fa-info-circle mr-2"></i>Please sign in with Google to manage your profile.</span>
+                    <button id="profile-login-button" type="button" class="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors flex items-center justify-center text-sm sm:text-base">
+                        <i class="fab fa-google mr-2"></i>Login with Google
+                    </button>
+                </div>
+
+                <form id="profile-form" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="profile-name" class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                            <input id="profile-name" name="name" type="text" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="e.g., Priya Sharma">
+                        </div>
+                        <div>
+                            <label for="profile-email" class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                            <input id="profile-email" name="email" type="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="you@curiosityweekends.com">
+                        </div>
+                        <div>
+                            <label for="profile-role" class="block text-sm font-semibold text-gray-700 mb-2">Role / Title</label>
+                            <input id="profile-role" name="role" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="e.g., Hardware Engineer">
+                        </div>
+                        <div>
+                            <label for="profile-focus" class="block text-sm font-semibold text-gray-700 mb-2">Project / Focus Area</label>
+                            <input id="profile-focus" name="projectOrFocusArea" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="e.g., Autonomous Drone Navigation">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="profile-bio" class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
+                        <textarea id="profile-bio" name="bio" rows="4" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="Share your interests, goals, or current projects."></textarea>
+                    </div>
+
+                    <div>
+                        <label for="profile-skills" class="block text-sm font-semibold text-gray-700 mb-2">Skills (comma separated)</label>
+                        <input id="profile-skills" name="skills" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="e.g., IoT, Rapid Prototyping, UX Design">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="profile-avatar" class="block text-sm font-semibold text-gray-700 mb-2">Avatar URL</label>
+                            <input id="profile-avatar-url" name="avatarUrl" type="url" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="Paste an image URL">
+                            <p class="text-xs text-gray-500 mt-2">Tip: Use a square image for the best results.</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <div id="avatar-preview" class="w-20 h-20 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="profile-github" class="block text-sm font-semibold text-gray-700 mb-2">GitHub</label>
+                            <input id="profile-github" name="github" type="url" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="https://github.com/username">
+                        </div>
+                        <div>
+                            <label for="profile-linkedin" class="block text-sm font-semibold text-gray-700 mb-2">LinkedIn</label>
+                            <input id="profile-linkedin" name="linkedin" type="url" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="https://linkedin.com/in/username">
+                        </div>
+                        <div>
+                            <label for="profile-instagram" class="block text-sm font-semibold text-gray-700 mb-2">Instagram</label>
+                            <input id="profile-instagram" name="instagram" type="url" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="https://instagram.com/username">
+                        </div>
+                        <div>
+                            <label for="profile-website" class="block text-sm font-semibold text-gray-700 mb-2">Website</label>
+                            <input id="profile-website" name="website" type="url" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-black" placeholder="https://yourportfolio.com">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-gray-500">
+                            Changes are saved locally for now. Once authentication is live, they will sync with your profile.
+                        </p>
+                        <button type="submit" class="bg-black text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors flex items-center justify-center">
+                            <i class="fas fa-save mr-2"></i>Save profile
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-heading mb-2">Curiosity Weekends</h3>
+                    <p class="text-gray-400">© 2025 Curiosity Weekends. Built for Innovation.</p>
+                </div>
+
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-gray-400 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../code/auth.js"></script>
+
+    <script>
+
+        const profileForm = document.getElementById('profile-form');
+        const messageBox = document.getElementById('profile-message');
+        const loginNotice = document.getElementById('profile-login-required');
+        const profileLoginButton = document.getElementById('profile-login-button');
+        const avatarPreview = document.getElementById('avatar-preview');
+        const previewAvatar = document.getElementById('profile-preview-avatar');
+        const previewName = document.getElementById('profile-preview-name');
+        const previewRole = document.getElementById('profile-preview-role');
+        const previewFocus = document.getElementById('profile-preview-focus');
+        const previewBio = document.getElementById('profile-preview-bio');
+        const previewSkills = document.getElementById('profile-preview-skills');
+        const previewLinks = document.getElementById('profile-preview-links');
+        const logoutButton = document.getElementById('logout-button');
+        const githubInput = document.getElementById('profile-github');
+        const linkedinInput = document.getElementById('profile-linkedin');
+        const instagramInput = document.getElementById('profile-instagram');
+        const websiteInput = document.getElementById('profile-website');
+
+        function normaliseLinks(inputLinks = {}) {
+            return {
+                github: (inputLinks.github || '').trim(),
+                linkedin: (inputLinks.linkedin || '').trim(),
+                instagram: (inputLinks.instagram || '').trim(),
+                website: (inputLinks.website || '').trim()
+            };
+        }
+
+        function getProfileFromForm() {
+            const formData = new FormData(profileForm);
+            const skillsRaw = formData.get('skills') || '';
+            const links = normaliseLinks({
+                github: formData.get('github') || '',
+                linkedin: formData.get('linkedin') || '',
+                instagram: formData.get('instagram') || '',
+                website: formData.get('website') || ''
+            });
+
+            return {
+                name: formData.get('name')?.trim() || '',
+                email: formData.get('email')?.trim() || '',
+                role: formData.get('role')?.trim() || '',
+                projectOrFocusArea: formData.get('projectOrFocusArea')?.trim() || '',
+                bio: formData.get('bio')?.trim() || '',
+                skills: skillsRaw.split(',').map(skill => skill.trim()).filter(Boolean),
+                avatarUrl: formData.get('avatarUrl')?.trim() || '',
+                links,
+                github: links.github,
+                linkedin: links.linkedin,
+                instagram: links.instagram,
+                website: links.website
+            };
+        }
+
+        function populateForm(profile) {
+            if (!profile) {
+                profileForm.reset();
+                return;
+            }
+            const links = normaliseLinks(profile.links || profile);
+
+            profileForm.elements.name.value = profile.name || '';
+            profileForm.elements.email.value = profile.email || '';
+            profileForm.elements.role.value = profile.role || '';
+            profileForm.elements.projectOrFocusArea.value = profile.projectOrFocusArea || '';
+            profileForm.elements.bio.value = profile.bio || '';
+            profileForm.elements.skills.value = Array.isArray(profile.skills) ? profile.skills.join(', ') : '';
+            profileForm.elements.avatarUrl.value = profile.avatarUrl || '';
+            if (githubInput) githubInput.value = links.github;
+            if (linkedinInput) linkedinInput.value = links.linkedin;
+            if (instagramInput) instagramInput.value = links.instagram;
+            if (websiteInput) websiteInput.value = links.website;
+        }
+
+        function buildLinkIcons(links = {}) {
+            const iconMap = [
+                { key: 'github', icon: 'fab fa-github', label: 'GitHub', color: 'hover:text-gray-700' },
+                { key: 'linkedin', icon: 'fab fa-linkedin', label: 'LinkedIn', color: 'hover:text-blue-600' },
+                { key: 'instagram', icon: 'fab fa-instagram', label: 'Instagram', color: 'hover:text-pink-500' },
+                { key: 'website', icon: 'fas fa-globe', label: 'Website', color: 'hover:text-gray-700' }
+            ];
+
+            return iconMap
+                .filter(item => links[item.key])
+                .map(item => {
+                    const a = document.createElement('a');
+                    a.href = links[item.key];
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.title = item.label;
+                    a.className = `text-black ${item.color} transition-colors`;
+                    a.innerHTML = `<i class="${item.icon} text-xl"></i>`;
+                    return a;
+                });
+        }
+
+        function renderProfilePreview(profile) {
+            const initials = window.CWAuth?.deriveInitials(profile?.name) || 'CW';
+            previewName.textContent = profile?.name || 'Your Name';
+            previewRole.textContent = profile?.role || 'Role / Title';
+            previewFocus.textContent = profile?.projectOrFocusArea || 'Set your project or focus area.';
+            previewBio.textContent = profile?.bio || 'Tell the community a little about yourself.';
+
+            previewSkills.innerHTML = '';
+            if (profile?.skills && profile.skills.length) {
+                profile.skills.forEach(skill => {
+                    const span = document.createElement('span');
+                    span.className = 'px-3 py-1 bg-black/5 text-black rounded-full text-xs font-medium';
+                    span.textContent = skill;
+                    previewSkills.appendChild(span);
+                });
+            } else {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs';
+                span.textContent = 'Add your skills';
+                previewSkills.appendChild(span);
+            }
+
+            previewLinks.innerHTML = '';
+            const links = normaliseLinks(profile?.links || profile);
+            const linkIcons = buildLinkIcons(links);
+            if (linkIcons.length) {
+                linkIcons.forEach(icon => previewLinks.appendChild(icon));
+            } else {
+                previewLinks.innerHTML = '<span class="text-xs text-gray-400">Add links in your profile</span>';
+            }
+
+            [avatarPreview, previewAvatar].forEach(el => {
+                if (!el) return;
+                el.style.removeProperty('background-image');
+                el.innerHTML = '<i class="fas fa-user"></i>';
+                if (profile?.avatarUrl) {
+                    el.style.backgroundImage = `url('${profile.avatarUrl}')`;
+                    el.style.backgroundSize = 'cover';
+                    el.style.backgroundPosition = 'center';
+                    el.innerHTML = '';
+                } else if (profile?.name) {
+                    el.textContent = initials;
+                }
+            });
+        }
+
+        function showMessage(type, text) {
+            if (!messageBox) return;
+            const styles = {
+                success: 'border-green-500 bg-green-50 text-green-700',
+                error: 'border-red-500 bg-red-50 text-red-700',
+                info: 'border-blue-500 bg-blue-50 text-blue-700'
+            };
+            messageBox.className = `mb-6 px-4 py-3 rounded-lg border-2 ${styles[type] || styles.info}`;
+            messageBox.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>${text}</div>`;
+            messageBox.classList.remove('hidden');
+            setTimeout(() => messageBox.classList.add('hidden'), 4000);
+        }
+
+        function setFormDisabled(disabled) {
+            Array.from(profileForm.elements).forEach((el) => {
+                if (!el) return;
+                if (el.id === 'profile-login-button') return;
+                if (el.id === 'logout-button') {
+                    el.classList.toggle('hidden', disabled);
+                    return;
+                }
+                el.disabled = disabled;
+            });
+        }
+
+        function syncProfileState() {
+            const profile = window.CWAuth?.getProfile?.() || null;
+            if (!profile) {
+                loginNotice?.classList.remove('hidden');
+                setFormDisabled(true);
+                populateForm(null);
+                renderProfilePreview(null);
+            } else {
+                loginNotice?.classList.add('hidden');
+                setFormDisabled(false);
+                populateForm(profile);
+                renderProfilePreview(profile);
+            }
+        }
+
+        window.addEventListener('cw-profile-change', syncProfileState);
+        window.addEventListener('storage', syncProfileState);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            syncProfileState();
+            window.CWAuth?.updateAuthUI?.();
+            window.CWAuth?.bindLogoutButtons?.();
+        });
+
+        profileLoginButton?.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.CWAuth?.signInWithGoogle?.();
+        });
+
+        profileForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const current = window.CWAuth?.getProfile?.();
+            if (!current) {
+                showMessage('error', 'Please login with Google before saving your profile.');
+                return;
+            }
+            const updated = getProfileFromForm();
+            const merged = window.CWAuth?.saveProfile?.({ ...current, ...updated }) || { ...current, ...updated };
+            try {
+                await window.CWAuth?.syncProfileNow?.(merged);
+            } catch (error) {
+                console.warn('Profile sync failed:', error);
+            }
+            renderProfilePreview(merged);
+            window.CWAuth?.updateAuthUI?.();
+            showMessage('success', 'Profile saved successfully.');
+        });
+
+        profileForm.addEventListener('input', () => {
+            renderProfilePreview(getProfileFromForm());
+        });
+
+        logoutButton?.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.CWAuth?.signOut?.();
+            showMessage('info', 'You have been signed out.');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1200);
+        });
+
+        document.getElementById('profile-avatar-url').addEventListener('blur', () => {
+            renderProfilePreview(getProfileFromForm());
+        });
+
+        const profileMobileMenuBtn = document.getElementById('mobile-menu-btn');
+        profileMobileMenuBtn?.addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu?.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a, #mobile-menu button').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu')?.classList.add('hidden');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.CWAuth?.bindLogoutButtons?.();
+        });
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
